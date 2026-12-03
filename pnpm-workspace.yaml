@@ -3,6 +3,7 @@ allowBuilds:
   # (git-hooks setup); reviewed and pinned to a specific tag (#174, #211,
   # #284, #312).
   '@kurone-kito/idd-skill@https://codeload.github.com/kurone-kito/idd-skill/tar.gz/refs/tags/v0.11.0': true
+autoDedupe: true
 configDependencies:
   '@pnpm/plugin-types-fixer': 0.1.0+sha512-bLww63gRHi7siYTqFJb5qNdcXadU0jv20Et6z5AryMZ7FlLolbEJOrXLpg8+amQZNHHNW1dfFUBGVw/9ezQbFg==
 engineStrict: true

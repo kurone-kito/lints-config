@@ -1,9 +1,23 @@
 import { strict as assert } from 'node:assert';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { test } from 'node:test';
-import { packageDir, resolveBin, runBin } from './helpers.mjs';
+import {
+  packageDir,
+  packPackage,
+  resolveBin,
+  rootDir,
+  runBin,
+} from './helpers.mjs';
 
 function withTempDir(run) {
   const dir = mkdtempSync(join(tmpdir(), 'lints-config-fixture-'));
@@ -31,6 +45,67 @@ test('the generated biome.json accepts a fixture through `extends`', () => {
     const biome = resolveBin('@biomejs/biome', 'biome');
     const result = runBin(biome, ['check', '--config-path', dir, fixture]);
     assert.equal(result.status, 0, result.stdout + result.stderr);
+  });
+});
+
+test('the packed biome config uses the consumer-installed schema', () => {
+  withTempDir((dir) => {
+    const packed = packPackage('biome-config', dir);
+    const configDir = join(dir, 'node_modules', '@kurone-kito', 'biome-config');
+    const biomeDir = join(dir, 'node_modules', '@biomejs', 'biome');
+    mkdirSync(configDir, { recursive: true });
+    mkdirSync(join(dir, 'node_modules', '@biomejs'), { recursive: true });
+    const unpack = spawnSync(
+      'tar',
+      [
+        '-xzf',
+        basename(packed.filename),
+        '-C',
+        'node_modules/@kurone-kito/biome-config',
+        '--strip-components=1',
+      ],
+      { cwd: dir, encoding: 'utf8' },
+    );
+    assert.equal(unpack.status, 0, unpack.stdout + unpack.stderr);
+    symlinkSync(
+      join(rootDir, 'node_modules', '@biomejs', 'biome'),
+      biomeDir,
+      'junction',
+    );
+
+    const shared = JSON.parse(
+      readFileSync(join(configDir, 'biome.json'), 'utf8'),
+    );
+    assert.equal(Object.hasOwn(shared, '$schema'), false);
+    assert.doesNotMatch(
+      readFileSync(join(configDir, 'biome.yml'), 'utf8'),
+      /^\s*['"]?\$schema['"]?\s*:/m,
+    );
+
+    const schema = './node_modules/@biomejs/biome/configuration_schema.json';
+    const config = {
+      $schema: schema,
+      extends: ['@kurone-kito/biome-config'],
+      vcs: { enabled: false, useIgnoreFile: false },
+    };
+    assert.doesNotThrow(() =>
+      JSON.parse(readFileSync(join(dir, schema), 'utf8')),
+    );
+    writeFileSync(join(dir, 'biome.jsonc'), JSON.stringify(config));
+    writeFileSync(
+      join(dir, 'fixture.js'),
+      "export const greeting = 'hello';\n",
+    );
+    const result = runBin(
+      resolveBin('@biomejs/biome', 'biome'),
+      ['check', 'fixture.js'],
+      { cwd: dir },
+    );
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.doesNotMatch(
+      result.stdout + result.stderr,
+      /schema.*(mismatch|does not match)/i,
+    );
   });
 });
 

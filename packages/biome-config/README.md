@@ -23,9 +23,13 @@ If it already exists, merge the following configuration into it:
 
 ```jsonc
 {
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": ["@kurone-kito/biome-config"]
 }
 ```
+
+The schema comes from your installed Biome version. Keep this reference in
+your project's config, where the path resolves to your own `node_modules`.
 
 ## Notes
 

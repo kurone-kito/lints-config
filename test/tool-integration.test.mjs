@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { test } from 'node:test';
 import {
   packageDir,
@@ -57,8 +57,14 @@ test('the packed biome config uses the consumer-installed schema', () => {
     mkdirSync(join(dir, 'node_modules', '@biomejs'), { recursive: true });
     const unpack = spawnSync(
       'tar',
-      ['-xzf', packed.filename, '-C', configDir, '--strip-components=1'],
-      { encoding: 'utf8' },
+      [
+        '-xzf',
+        basename(packed.filename),
+        '-C',
+        configDir,
+        '--strip-components=1',
+      ],
+      { cwd: dir, encoding: 'utf8' },
     );
     assert.equal(unpack.status, 0, unpack.stdout + unpack.stderr);
     symlinkSync(

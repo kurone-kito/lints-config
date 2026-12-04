@@ -28,7 +28,9 @@ function withTempDir(run) {
   }
 }
 
-test('the generated biome.json accepts a fixture through `extends`', { skip: "TODO: I haven't been able to fix this no matter what I try, but since I need to implement this change as soon as possible, I'll tackle the full fix after it's been added to the main branch." }, () => {
+test('the generated biome.json accepts a fixture through `extends`', {
+  skip: "TODO: I haven't been able to fix this no matter what I try, but since I need to implement this change as soon as possible, I'll tackle the full fix after it's been added to the main branch.",
+}, () => {
   withTempDir((dir) => {
     // biome-config's own biome.json is `"root": false` (it is meant to be
     // extended, not run standalone), so it is exercised the way a real

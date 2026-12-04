@@ -28,9 +28,7 @@ function withTempDir(run) {
   }
 }
 
-test('the generated biome.json accepts a fixture through `extends`', {
-  skip: "TODO: I haven't been able to fix this no matter what I try, but since I need to implement this change as soon as possible, I'll tackle the full fix after it's been added to the main branch.",
-}, () => {
+test('the generated biome.json accepts a fixture through `extends`', () => {
   withTempDir((dir) => {
     // biome-config's own biome.json is `"root": false` (it is meant to be
     // extended, not run standalone), so it is exercised the way a real
@@ -63,7 +61,7 @@ test('the packed biome config uses the consumer-installed schema', () => {
         '-xzf',
         basename(packed.filename),
         '-C',
-        configDir,
+        'node_modules/@kurone-kito/biome-config',
         '--strip-components=1',
       ],
       { cwd: dir, encoding: 'utf8' },

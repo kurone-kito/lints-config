@@ -18,3 +18,7 @@ no-inline-html:
   allowed_elements:
     - details
     - summary
+# Stop MD025 treating an OKF frontmatter `title:` as a second level-1
+# heading. docs/index.md ships that frontmatter.
+single-title:
+  front_matter_title: ''

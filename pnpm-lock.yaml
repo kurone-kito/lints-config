@@ -287,7 +287,7 @@ importers:
   packages/cspell-config:
     dependencies:
       cspell:
-        specifier: '>=8.x.x'
+        specifier: '>=10.4.x'
         version: 10.7.0
     devDependencies:
       cpy-cli:

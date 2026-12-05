@@ -32,8 +32,14 @@ linter:
       # useLiteralKeys pushes the opposite direction (dot notation),
       # so the two structurally conflict regardless of tool version.
       useLiteralKeys: 'off'
+markdown:
+  parser:
+    frontmatter: true
 root: false
 vcs:
   clientKind: git
   enabled: true
   useIgnoreFile: true
+yaml:
+  formatter:
+    quoteStyle: single

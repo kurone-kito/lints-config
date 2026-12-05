@@ -79,7 +79,7 @@ body:
         - Affected package version: [e.g. @kurone-kito/biome-config@1.4.3]
         - Underlying tool version: [e.g. Biome 2.5.9/CSpell 10.0.1/commitlint 21.2.2/lint-staged 17.3.0/markdownlint-cli2 0.23.2]
         - Package manager and version: [e.g. pnpm 12.4.0]
-        - Node.js version: [e.g. 22.23.2]
+        - Node.js version: [e.g. 22.23.5]
     validations:
       required: true
 

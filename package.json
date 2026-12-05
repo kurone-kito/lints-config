@@ -98,7 +98,7 @@
     "test:packaging:pack": "node --test --test-concurrency=1 test/pack-contents.test.mjs test/tool-integration.test.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "~2.5.15",
+    "@biomejs/biome": "^2.6.10",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@cspell/cspell-types": "^10.6.0",

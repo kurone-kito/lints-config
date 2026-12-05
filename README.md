@@ -61,7 +61,7 @@ will be published.
 ## System Requirements
 
 - Node.js: Any of the following versions
-  - Jod LTS (`^22.23.2`)
+  - Jod LTS (`^22.23.5`)
   - Krypton LTS (`^24.2.0`)
   - Lithium LTS and Latest (`>=26.0.0`)
 

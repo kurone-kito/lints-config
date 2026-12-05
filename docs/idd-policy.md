@@ -142,7 +142,7 @@ considered and rejected on 2026-07-27.
 **Node.js engines-floor coupling** (discovered during the v0.7.0 bump
 by #284; recorded here, #288): a helper-runtime tag bump can silently
 inherit a new `engines.node` floor from upstream `idd-skill`'s own
-`package.json`. At v0.7.0, upstream raised its floor to `^22.23.2`,
+`package.json`. At v0.7.0, upstream raised its floor to `^22.23.5`,
 one patch above this repository's then-current `22.23.1` floor; with
 `pnpm-workspace.yaml`'s `engineStrict: true`, regenerating the
 manifest against the new spec failed closed with

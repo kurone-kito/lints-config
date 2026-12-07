@@ -284,7 +284,7 @@ test('the generated .markdownlint.json rejects a body without a top-level headin
 
 test('the generated .markdownlint.json does not check the first body heading against a frontmatter title', () => {
   withTempDir((dir) => {
-    // A frontmatter `title:` is header, not visible body, so it must not act
+    // A frontmatter `title:` is a header, not part of the visible body, so it must not act
     // as an implicit level-1 heading for MD001. A body starting at H3 is then
     // not an invalid increment. MD041 is disabled in this fixture config only
     // to isolate MD001, since it rightly rejects a body that does not start

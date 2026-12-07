@@ -2,6 +2,6 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": ["./node_modules/@kurone-kito/biome-config/biome.json"],
   "files": {
-    "includes": ["!.github/CODE_OF_CONDUCT.*.md", "!.github/CODE_OF_CONDUCT.md"]
+    "includes": ["**", "!.github/CODE_OF_CONDUCT.*.md", "!.github/CODE_OF_CONDUCT.md"]
   }
 }

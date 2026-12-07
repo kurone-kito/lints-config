@@ -250,7 +250,7 @@ importers:
   packages/biome-config:
     dependencies:
       '@biomejs/biome':
-        specifier: '>=2.6.x'
+        specifier: '>=2.6.1'
         version: 2.6.10
     devDependencies:
       cpy-cli:

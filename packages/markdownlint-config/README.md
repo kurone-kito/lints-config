@@ -12,6 +12,9 @@ for any projects
   (Markdownlint's `siblings_only` option), so the same heading text can
   repeat across sections without tripping `MD024`, while a genuine
   same-parent duplicate is still flagged.
+- Treats a frontmatter `title:` as document header rather than a heading:
+  heading rules (`MD001`, `MD025`, `MD041`) judge only the body, so a body
+  must start with its own top-level heading.
 - Allows `<details>`/`<summary>` HTML for collapsible sections.
 
 ## Usage

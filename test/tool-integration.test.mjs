@@ -214,6 +214,70 @@ test('the generated .markdownlint.json flags duplicate headings under the same p
   });
 });
 
+test('the generated .markdownlint.json accepts a body H1 under a frontmatter title', () => {
+  withTempDir((dir) => {
+    // The frontmatter `title:` is a header, not visible body. It must not
+    // make MD025 count a second top-level heading, and the body's own H1
+    // satisfies MD041.
+    const fixture = join(dir, 'fixture.md');
+    writeFileSync(
+      fixture,
+      [
+        '---',
+        'title: Fixture',
+        '---',
+        '',
+        '# Fixture',
+        '',
+        'A short line.',
+        '',
+      ].join('\n'),
+    );
+    const markdownlintCli2 = resolveBin(
+      'markdownlint-cli2',
+      'markdownlint-cli2',
+    );
+    const configPath = join(
+      packageDir('markdownlint-config'),
+      '.markdownlint.json',
+    );
+    const result = runBin(markdownlintCli2, ['--config', configPath, fixture]);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+  });
+});
+
+test('the generated .markdownlint.json rejects a body without a top-level heading under a frontmatter title', () => {
+  withTempDir((dir) => {
+    // The frontmatter `title:` is not a visible heading, so a body that
+    // starts at H2 must still fail MD041.
+    const fixture = join(dir, 'fixture.md');
+    writeFileSync(
+      fixture,
+      [
+        '---',
+        'title: Fixture',
+        '---',
+        '',
+        '## Installation',
+        '',
+        'A short line.',
+        '',
+      ].join('\n'),
+    );
+    const markdownlintCli2 = resolveBin(
+      'markdownlint-cli2',
+      'markdownlint-cli2',
+    );
+    const configPath = join(
+      packageDir('markdownlint-config'),
+      '.markdownlint.json',
+    );
+    const result = runBin(markdownlintCli2, ['--config', configPath, fixture]);
+    assert.notEqual(result.status, 0, result.stdout + result.stderr);
+    assert.match(result.stdout + result.stderr, /MD041/);
+  });
+});
+
 test('the generated .commitlintrc.json accepts a conventional commit message', () => {
   const commitlint = resolveBin('@commitlint/cli', 'commitlint');
   const configPath = join(

@@ -241,7 +241,9 @@ test('the generated .markdownlint.json accepts a body H1 under a frontmatter tit
       packageDir('markdownlint-config'),
       '.markdownlint.json',
     );
-    const result = runBin(markdownlintCli2, ['--config', configPath, fixture]);
+    const result = runBin(markdownlintCli2, ['--config', configPath, fixture], {
+      cwd: dir,
+    });
     assert.equal(result.status, 0, result.stdout + result.stderr);
   });
 });
@@ -272,9 +274,55 @@ test('the generated .markdownlint.json rejects a body without a top-level headin
       packageDir('markdownlint-config'),
       '.markdownlint.json',
     );
-    const result = runBin(markdownlintCli2, ['--config', configPath, fixture]);
+    const result = runBin(markdownlintCli2, ['--config', configPath, fixture], {
+      cwd: dir,
+    });
     assert.notEqual(result.status, 0, result.stdout + result.stderr);
     assert.match(result.stdout + result.stderr, /MD041/);
+  });
+});
+
+test('the generated .markdownlint.json does not check the first body heading against a frontmatter title', () => {
+  withTempDir((dir) => {
+    // A frontmatter `title:` is header, not visible body, so it must not act
+    // as an implicit level-1 heading for MD001. A body starting at H3 is then
+    // not an invalid increment. MD041 is disabled in this fixture config only
+    // to isolate MD001, since it rightly rejects a body that does not start
+    // at H1. Run from the temp dir, so the repository's own `.markdownlint.yml`
+    // is not discovered and does not re-enable MD041.
+    const fixture = join(dir, 'fixture.md');
+    writeFileSync(
+      fixture,
+      [
+        '---',
+        'title: Fixture',
+        '---',
+        '',
+        '### Installation',
+        '',
+        'A short line.',
+        '',
+      ].join('\n'),
+    );
+    const configPath = join(
+      packageDir('markdownlint-config'),
+      '.markdownlint.json',
+    );
+    const isolatedConfigPath = join(dir, 'isolated.json');
+    writeFileSync(
+      isolatedConfigPath,
+      JSON.stringify({ extends: configPath, 'first-line-heading': false }),
+    );
+    const markdownlintCli2 = resolveBin(
+      'markdownlint-cli2',
+      'markdownlint-cli2',
+    );
+    const result = runBin(
+      markdownlintCli2,
+      ['--config', isolatedConfigPath, fixture],
+      { cwd: dir },
+    );
+    assert.equal(result.status, 0, result.stdout + result.stderr);
   });
 });
 

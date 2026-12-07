@@ -168,14 +168,14 @@ fallback. Stop when the survivor set is empty, or on a fresh `invalid`
 outcome (trust/safety concerns require human review):
 
 <!-- dprint-ignore-start -->
-| Outcome | Meaning | Next Steps (A4: try next; A0-T: stop) |
-| --- | --- | --- |
-| `unclear` | Issue needs clarification | Report, try next candidate |
-| `needs-decision` | Requires maintainer decision | Report, try next candidate |
-| `blocked-by-human` | Requires human coordination | Report, try next candidate |
-| `duplicate` | Duplicate or superseded work | Report, try next candidate |
-| `out-of-scope` | Outside repository scope | Report, try next candidate |
-| `invalid` | Trust/safety concern or defect | Fresh: report, stop (do not retry). Reconfirmed (`existingRejection`: `outcome: invalid`): exclude, post nothing, loop |
+| Outcome            | Meaning                        | Next Steps (A4: try next; A0-T: stop)                                                                                  |
+| ------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `unclear`          | Issue needs clarification      | Report, try next candidate                                                                                             |
+| `needs-decision`   | Requires maintainer decision   | Report, try next candidate                                                                                             |
+| `blocked-by-human` | Requires human coordination    | Report, try next candidate                                                                                             |
+| `duplicate`        | Duplicate or superseded work   | Report, try next candidate                                                                                             |
+| `out-of-scope`     | Outside repository scope       | Report, try next candidate                                                                                             |
+| `invalid`          | Trust/safety concern or defect | Fresh: report, stop (do not retry). Reconfirmed (`existingRejection`: `outcome: invalid`): exclude, post nothing, loop |
 <!-- dprint-ignore-end -->
 
 Neither label is applied directly by A4.5. The holding session

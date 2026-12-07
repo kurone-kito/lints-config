@@ -87,7 +87,7 @@ Before any mutating action in F3, apply the
    poll loop as a foreground wait, never via `run_in_background` absent
    the confirmed condition — see
    [idd-ci.instructions.md's Wake-up
-   discipline](idd-ci.instructions.md#wake-up-discipline).
+discipline](idd-ci.instructions.md#wake-up-discipline).
    Re-fetch the HEAD SHA:
 
    ```sh
@@ -143,7 +143,6 @@ Before any mutating action in F3, apply the
    **Gate checklist** — confirm every field before merging; all must
    hold, and any unmet or unknown field is a NO-GO (fail closed — stop,
    do not merge):
-
    - current HEAD SHA **equals** the carried F2-snapshot head
      (`{f2-head-SHA}`);
    - PR `baseRefName` (fresh `gh pr view {pr-number} --json baseRefName`)
@@ -226,7 +225,7 @@ Before any mutating action in F3, apply the
        `"auto-admin-retry"`) → retry exactly once with `--admin`, bound
        to the same validated head, only when every field in the
        [Solo-CODEOWNER `--admin` fallback field
-       contract](../../docs/idd-helper-scripts.md#merge-execution-f3)
+contract](../../docs/idd-helper-scripts.md#merge-execution-f3)
        holds: the Gate checklist (step 4) was fully green; the merge
        command's only reported failure is this exact GitHub error
        against a configured pull-request-only (or wider) bypass actor;
@@ -310,7 +309,6 @@ Before any mutating action in F3, apply the
    mutation.
 
    Apply the following cleanup policy rules when evaluating candidates:
-
    - Feedback or review parent comments may be minimized as `RESOLVED`
      only after every actionable child review comment/thread under that
      parent is accepted or rejected, replied to as required, and
@@ -373,7 +371,6 @@ Before any mutating action in F3, apply the
    Evaluate the dry-run `status` field (this is a dry-run status; apply
    mode emits different values and is never invoked unless dry-run
    shows `needs-apply`):
-
    - **`clean`**: no candidates and no permission-blocked items.
      Proceed to step 4.
 
@@ -486,7 +483,6 @@ Before any mutating action in F3, apply the
 
    Use `--untracked-files=normal` (not `all`). A clean submodule
    worktree can still hide a stash or unpushed commit:
-
    - `git -C <path> status --porcelain --ignored --untracked-files=normal`
    - `git -C <path> submodule status --recursive`
    - `git -C <path> submodule foreach --recursive 'git status
@@ -502,7 +498,6 @@ Before any mutating action in F3, apply the
    session's claim and worktree lock (`idd-claim.instructions.md`);
    stop if either is no longer ours.
    Then delete the worktree, then the branch:
-
    - `git worktree remove <path>`. If it fails with `fatal: working
      trees containing submodules cannot be moved or removed`, retry
      with `git worktree remove --force <path>`. Use `--force` only

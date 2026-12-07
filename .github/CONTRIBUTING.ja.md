@@ -22,6 +22,6 @@ Language: [🇬🇧](./CONTRIBUTING.md) | **🇯🇵** | [🇨🇳](./CONTRIBUTI
    に準拠しています。コミット時に commitlint によるメッセージ検証が適用されます。
    表題はユーザー目線で記述し、本文では、
    なぜこの変更が必要か・どのような背景や文脈があるか・どのような変更を行ったかが
-   分かるように自然な文章で説明してください（いわゆる *Why* / *Context* / *Change* を
+   分かるように自然な文章で説明してください（いわゆる _Why_ / _Context_ / _Change_ を
    含めてください）。リポジトリルートに `.gitmessage` テンプレートがあります。詳細は
    [AGENTS.md](../AGENTS.md#commit-rules) を参照してください。

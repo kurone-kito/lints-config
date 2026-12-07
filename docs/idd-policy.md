@@ -93,8 +93,8 @@ floating ref — its content changes on every upstream merge, so a
 `pnpm install --frozen-lockfile` in CI would then either keep resolving
 a months-old integrity hash or start failing after an unrelated
 upstream push. Upstream's own manifest generator flags this directly:
-*"Pass `--package-spec` with a pinned tarball URL or reviewed commit
-archive when you need reproducible helper imports."*
+_"Pass `--package-spec` with a pinned tarball URL or reviewed commit
+archive when you need reproducible helper imports."_
 
 **Bump procedure**: review the upstream diff between the current pin
 and the target tag, then regenerate the manifest against the new spec
@@ -158,7 +158,7 @@ assuming no ordering dependency exists.
 `v0.11.0` bump; recorded here, #316): the same coupling risk applies to
 `engines.pnpm`, not just `engines.node`. Unlike the `v0.7.0` cycle
 above, which discovered the Node.js floor coupling mid-flight, this
-re-sync checked the target tag's `engines.pnpm` *before* starting the
+re-sync checked the target tag's `engines.pnpm` _before_ starting the
 pin bump — confirming the earlier lesson's own recommendation to check
 first rather than discover the hard way. The prerequisite bump
 (`engines.pnpm` raised to `^12.4.0` for the `v0.11.0` pin) landed first,
@@ -480,7 +480,7 @@ range's upper end, revisit this ceiling rather than assuming `PT180S`
 still covers it.
 
 **Out of scope**: `docs/policy-constants.md` documents this field's
-upstream *shipped default* (`PT60S`) and onboarding guidance, not a
+upstream _shipped default_ (`PT60S`) and onboarding guidance, not a
 per-repository decision; it needs no edit here — this repository's own
 override is recorded in this file and in `.github/idd/config.json`
 alone.
@@ -585,7 +585,7 @@ stop that dogfooding.
 The concrete hazard that forced this decision: the template ships the
 **dot-prefixed** `.cspell.config.yml`, but this repository's own root
 config was the un-prefixed `cspell.config.yml`. In `cspell-lib`'s
-config search order, `.cspell.config.yml` is evaluated *before*
+config search order, `.cspell.config.yml` is evaluated _before_
 `cspell.config.yml`, and the search stops at the first match — adding
 the template file as a second, separate file would have silently
 shadowed this repository's own config with no error and no warning.
@@ -630,7 +630,7 @@ this round; the two markdownlint files are unchanged upstream between
 `idd-onboard --substitute` performs a blind global find-and-replace of
 the seven onboarding placeholder tokens across every copied file. That
 is correct for files that consume the placeholders, but three meta-docs
-exist specifically to *document the placeholder syntax itself* —
+exist specifically to _document the placeholder syntax itself_ —
 `docs/onboarding/placeholders.md`, `docs/customization.md`, and
 `docs/onboarding/policy-decisions.md`. Running `--substitute` against
 this repository corrupts their literal `{{...}}` token displays into
@@ -689,7 +689,7 @@ adopted, rather than silently absent, per the #170 verification pass
   #288; re-confirmed 2026-09-12, #316). The workflow's `runs-on:`
   fallback stays `ubuntu-latest`, per the workflow's own header comment
   recording an explicit, issue-referenced (#183) choice to preserve the
-  `CI_RUNNER_LABEL`-override *mechanism* without hardcoding a specific
+  `CI_RUNNER_LABEL`-override _mechanism_ without hardcoding a specific
   runner label (roadmap #283, decision 4). Re-verified directly against
   the installed `v0.11.0` package: upstream's own shipped default is
   still `ubuntu-slim`, and its rationale is unchanged between `v0.7.0`

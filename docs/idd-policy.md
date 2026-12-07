@@ -594,11 +594,13 @@ of adding a second file: `.cspell.config.yml` now
 `import: ['@kurone-kito/cspell-config']`, carries this repository's own
 `cache:` block and word list forward, and does not copy the template's
 narrower 9-dictionary list. `.markdownlint.yml` keeps
-`extends: '@kurone-kito/markdownlint-config'` and adds only the two
-rules the published package doesn't already cover
-(`table-column-style`, `single-title`). `.markdownlint-cli2.yaml`
-needed no change — its existing `ignores` list was already a superset
-of the template's.
+`extends: '@kurone-kito/markdownlint-config'` and adds only
+`table-column-style`, the one rule the published package doesn't cover.
+The frontmatter-as-header settings (`single-title`, `first-line-heading`,
+and `heading-increment`, each with `front_matter_title: ''`) live in the
+published package, so this repository's root config does not repeat
+them. `.markdownlint-cli2.yaml` needed no change — its existing `ignores`
+list was already a superset of the template's.
 
 **This is a content divergence only.** All three files exist at their
 template target paths, so `idd-onboard --verify`'s existence-based

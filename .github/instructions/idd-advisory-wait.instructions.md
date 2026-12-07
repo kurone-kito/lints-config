@@ -107,14 +107,14 @@ outage (e.g. via status page or an org admin surface) before retrying.
 ### Caller mapping
 
 <!-- dprint-ignore-start -->
-| Outcome | D4 | E14 | F2 | F3 |
-| --- | --- | --- | --- | --- |
-| `SATISFIED` | `lastCopilotCommit` matches HEAD: rerun `idd-advisory-convergence`; resume D4. Elapsed-window `SATISFIED`: exit CI-wait; proceed to E1 | proceed to E15 | continue to CI check | proceed with merge |
-| `REQUEST_NEEDED` | `copilotPending` false: request review + marker; resume D4. `copilotPending` true: exit CI-wait; proceed to E1 | request Copilot + marker + poll | return to E14 | return to E14 |
-| `RECOVERY_NEEDED` | exit CI-wait; proceed to E1 | post recovery marker + poll | post recovery marker + poll | post recovery marker; return to F2 |
-| `CAP_EXHAUSTED` | exit CI-wait; proceed to E1 | use `CAP_EXHAUSTED_ROUTE` | post cap-exhausted hold and stop | post cap-exhausted hold and stop |
-| `WAIT` | wait for Copilot's review; rerun `idd-advisory-convergence`; resume D4 | continue polling | poll then restart F2 from top | do not merge; return to F2 |
-| `HOLD` | post hold and stop | post hold and stop | post hold and stop | post hold and stop |
+| Outcome           | D4                                                                                                                                     | E14                             | F2                               | F3                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | -------------------------------- | ---------------------------------- |
+| `SATISFIED`       | `lastCopilotCommit` matches HEAD: rerun `idd-advisory-convergence`; resume D4. Elapsed-window `SATISFIED`: exit CI-wait; proceed to E1 | proceed to E15                  | continue to CI check             | proceed with merge                 |
+| `REQUEST_NEEDED`  | `copilotPending` false: request review + marker; resume D4. `copilotPending` true: exit CI-wait; proceed to E1                         | request Copilot + marker + poll | return to E14                    | return to E14                      |
+| `RECOVERY_NEEDED` | exit CI-wait; proceed to E1                                                                                                            | post recovery marker + poll     | post recovery marker + poll      | post recovery marker; return to F2 |
+| `CAP_EXHAUSTED`   | exit CI-wait; proceed to E1                                                                                                            | use `CAP_EXHAUSTED_ROUTE`       | post cap-exhausted hold and stop | post cap-exhausted hold and stop   |
+| `WAIT`            | wait for Copilot's review; rerun `idd-advisory-convergence`; resume D4                                                                 | continue polling                | poll then restart F2 from top    | do not merge; return to F2         |
+| `HOLD`            | post hold and stop                                                                                                                     | post hold and stop              | post hold and stop               | post hold and stop                 |
 <!-- dprint-ignore-end -->
 
 ### Secondary advisory bot supplement (non-gating)
@@ -206,18 +206,18 @@ Rules:
 Evaluate top-to-bottom; first match wins.
 
 <!-- dprint-ignore-start -->
-| `LAST_COPILOT_COMMIT` | `COPILOT_PENDING` | Marker state | Head proof / cap | Elapsed | Outcome |
-| --- | --- | --- | --- | --- | --- |
-| `== PR_HEAD_SHA` | any | any | any | any | `SATISFIED` |
-| `!= PR_HEAD_SHA` | `"true"` | no same-head marker | `COPILOT_PENDING_COVERS_HEAD=true` | — | `RECOVERY_NEEDED` |
-| `!= PR_HEAD_SHA` | `"true"` | no same-head marker | not proven; `REQUEST_MARKER_COUNT` < `REQUEST_CAP` | — | `REQUEST_NEEDED` |
-| `!= PR_HEAD_SHA` | `"true"` | no same-head marker | not proven; `REQUEST_MARKER_COUNT` >= `REQUEST_CAP` | — | `CAP_EXHAUSTED` |
-| `!= PR_HEAD_SHA` | `"true"` | marker exists | any | >= `PENDING_WINDOW_MINUTES` min | `SATISFIED` |
-| `!= PR_HEAD_SHA` | `"true"` | marker exists | any | < `PENDING_WINDOW_MINUTES` min | `WAIT` |
-| `!= PR_HEAD_SHA` | `"false"` | marker exists | any | >= `SETTLED_WINDOW_MINUTES` min | `SATISFIED` |
-| `!= PR_HEAD_SHA` | `"false"` | marker exists | any | < `SETTLED_WINDOW_MINUTES` min | `WAIT` |
-| `!= PR_HEAD_SHA` | `"false"` | no same-head marker | `REQUEST_MARKER_COUNT` >= `REQUEST_CAP` | — | `CAP_EXHAUSTED` |
-| `!= PR_HEAD_SHA` | `"false"` | no same-head marker | `REQUEST_MARKER_COUNT` < `REQUEST_CAP` | — | `REQUEST_NEEDED` |
+| `LAST_COPILOT_COMMIT` | `COPILOT_PENDING` | Marker state        | Head proof / cap                                    | Elapsed                         | Outcome           |
+| --------------------- | ----------------- | ------------------- | --------------------------------------------------- | ------------------------------- | ----------------- |
+| `== PR_HEAD_SHA`      | any               | any                 | any                                                 | any                             | `SATISFIED`       |
+| `!= PR_HEAD_SHA`      | `"true"`          | no same-head marker | `COPILOT_PENDING_COVERS_HEAD=true`                  | —                               | `RECOVERY_NEEDED` |
+| `!= PR_HEAD_SHA`      | `"true"`          | no same-head marker | not proven; `REQUEST_MARKER_COUNT` < `REQUEST_CAP`  | —                               | `REQUEST_NEEDED`  |
+| `!= PR_HEAD_SHA`      | `"true"`          | no same-head marker | not proven; `REQUEST_MARKER_COUNT` >= `REQUEST_CAP` | —                               | `CAP_EXHAUSTED`   |
+| `!= PR_HEAD_SHA`      | `"true"`          | marker exists       | any                                                 | >= `PENDING_WINDOW_MINUTES` min | `SATISFIED`       |
+| `!= PR_HEAD_SHA`      | `"true"`          | marker exists       | any                                                 | < `PENDING_WINDOW_MINUTES` min  | `WAIT`            |
+| `!= PR_HEAD_SHA`      | `"false"`         | marker exists       | any                                                 | >= `SETTLED_WINDOW_MINUTES` min | `SATISFIED`       |
+| `!= PR_HEAD_SHA`      | `"false"`         | marker exists       | any                                                 | < `SETTLED_WINDOW_MINUTES` min  | `WAIT`            |
+| `!= PR_HEAD_SHA`      | `"false"`         | no same-head marker | `REQUEST_MARKER_COUNT` >= `REQUEST_CAP`             | —                               | `CAP_EXHAUSTED`   |
+| `!= PR_HEAD_SHA`      | `"false"`         | no same-head marker | `REQUEST_MARKER_COUNT` < `REQUEST_CAP`              | —                               | `REQUEST_NEEDED`  |
 <!-- dprint-ignore-end -->
 
 ### AW3-R — Recovery marker

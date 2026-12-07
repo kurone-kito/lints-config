@@ -102,7 +102,6 @@ once this precondition is satisfied, continue to Step 1.
 4. From that raw set, exclude trusted-agent operational marker comments
    whose body starts with one of these prefixes, authored by a trusted
    marker actor:
-
    - `<!-- review-watermark:`
    - `<!-- review-baseline:`
    - `<!-- claimed-by:`

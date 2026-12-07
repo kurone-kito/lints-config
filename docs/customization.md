@@ -885,7 +885,7 @@ jobs:
   pnpm-boundary:
     uses: kurone-kito/idd-skill/.github/workflows/pnpm-boundary.yml@main
     with:
-      node-version: "24.x"
+      node-version: '24.x'
       boundary-command: node scripts/check-pnpm-boundary.mjs
 ```
 

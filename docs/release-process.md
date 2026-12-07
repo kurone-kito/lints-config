@@ -191,7 +191,7 @@ publishing:
    applying its category label: the two jobs have no `needs:`
    dependency across their separate trigger events, and
    `update_release_draft` regenerates the
-   *entire* draft from every merged PR's current labels on each run
+   _entire_ draft from every merged PR's current labels on each run
    rather than patching one entry. When this races, the affected PR's
    draft entry can come out briefly uncategorized or under a stale
    category. A later `push`-triggered run corrects it only once it

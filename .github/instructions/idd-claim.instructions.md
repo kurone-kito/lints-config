@@ -212,7 +212,6 @@ issue (different slug variants).
    branch reads as non-corresponding and trips a false hold below.
 
 3. **Collision action tree**:
-
    - **If no local worktree or remote branch matches `issue/<number>-*`**:
      Proceed to claim posting (the safe, single-session path).
 

@@ -431,7 +431,6 @@ completion.
    ```
 
 2. Strip regions GitHub does not parse for closing keywords:
-
    - lines inside fenced code blocks (triple backtick or triple tilde)
    - spans inside inline code (single backticks)
    - lines beginning with `>` (block-quote prefix) after leading
@@ -446,7 +445,6 @@ completion.
    ```
 
 4. **If no match in the stripped body**:
-
    - Edit the PR body with
      `gh pr edit <pr-number> --body <updated-body>` to add a
      correctly placed plain-text closing keyword line (e.g.,
@@ -471,7 +469,6 @@ completion.
    applies. The two sets must be **exactly** equal; steps 1-5 above
    only confirm the claimed issue `<N>` is present, so this step is the
    only one that catches either direction of mismatch:
-
    - **An extra entry** (a `closingIssuesReferences` issue outside the
      deliberate set) is most often the negation-blind false-positive
      documented above, where an unrelated `#M` reference ends up
@@ -629,7 +626,7 @@ confirmed condition above. Delegate polling mechanics to
   is the wrong test on its own: `SATISFIED`, `WAIT`, and `CAP_EXHAUSTED`
   can all read as "not outstanding" too (`idd-skill#2622`). Run the
   [canonical `advisory-wait-state`
-  invocation](idd-advisory-wait.instructions.md#1-canonical-path-helper-first)
+invocation](idd-advisory-wait.instructions.md#1-canonical-path-helper-first)
   for this PR first and read `outcome`: only `REQUEST_NEEDED` triggers
   new action here, and it splits on `copilotPending`. When `false`,
   request a review now and post the same-head `advisory-wait:` marker

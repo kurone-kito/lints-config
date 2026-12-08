@@ -15,6 +15,10 @@ files:
     - '!**/package-lock.json'
     - '!**/pnpm-lock.yaml'
     - '!**/yarn.lock'
+    # To maintain the format of the contributor-covenant.org template,
+    # these files should be ignored.
+    - '!.github/CODE_OF_CONDUCT.*.md'
+    - '!.github/CODE_OF_CONDUCT.md'
 formatter:
   # Compatible with Prettier
   indentStyle: space

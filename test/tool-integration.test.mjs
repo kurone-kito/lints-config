@@ -214,6 +214,118 @@ test('the generated .markdownlint.json flags duplicate headings under the same p
   });
 });
 
+test('the generated .markdownlint.json accepts a body H1 under a frontmatter title', () => {
+  withTempDir((dir) => {
+    // The frontmatter `title:` is a header, not visible body. It must not
+    // make MD025 count a second top-level heading, and the body's own H1
+    // satisfies MD041.
+    const fixture = join(dir, 'fixture.md');
+    writeFileSync(
+      fixture,
+      [
+        '---',
+        'title: Fixture',
+        '---',
+        '',
+        '# Fixture',
+        '',
+        'A short line.',
+        '',
+      ].join('\n'),
+    );
+    const markdownlintCli2 = resolveBin(
+      'markdownlint-cli2',
+      'markdownlint-cli2',
+    );
+    const configPath = join(
+      packageDir('markdownlint-config'),
+      '.markdownlint.json',
+    );
+    const result = runBin(markdownlintCli2, ['--config', configPath, fixture], {
+      cwd: dir,
+    });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+  });
+});
+
+test('the generated .markdownlint.json rejects a body without a top-level heading under a frontmatter title', () => {
+  withTempDir((dir) => {
+    // The frontmatter `title:` is not a visible heading, so a body that
+    // starts at H2 must still fail MD041.
+    const fixture = join(dir, 'fixture.md');
+    writeFileSync(
+      fixture,
+      [
+        '---',
+        'title: Fixture',
+        '---',
+        '',
+        '## Installation',
+        '',
+        'A short line.',
+        '',
+      ].join('\n'),
+    );
+    const markdownlintCli2 = resolveBin(
+      'markdownlint-cli2',
+      'markdownlint-cli2',
+    );
+    const configPath = join(
+      packageDir('markdownlint-config'),
+      '.markdownlint.json',
+    );
+    const result = runBin(markdownlintCli2, ['--config', configPath, fixture], {
+      cwd: dir,
+    });
+    assert.notEqual(result.status, 0, result.stdout + result.stderr);
+    assert.match(result.stdout + result.stderr, /MD041/);
+  });
+});
+
+test('the generated .markdownlint.json does not check the first body heading against a frontmatter title', () => {
+  withTempDir((dir) => {
+    // A frontmatter `title:` is a header, not part of the visible body, so it must not act
+    // as an implicit level-1 heading for MD001. A body starting at H3 is then
+    // not an invalid increment. MD041 is disabled in this fixture config only
+    // to isolate MD001, since it rightly rejects a body that does not start
+    // at H1. Run from the temp dir, so the repository's own `.markdownlint.yml`
+    // is not discovered and does not re-enable MD041.
+    const fixture = join(dir, 'fixture.md');
+    writeFileSync(
+      fixture,
+      [
+        '---',
+        'title: Fixture',
+        '---',
+        '',
+        '### Installation',
+        '',
+        'A short line.',
+        '',
+      ].join('\n'),
+    );
+    const configPath = join(
+      packageDir('markdownlint-config'),
+      '.markdownlint.json',
+    );
+    const isolatedConfigPath = join(dir, 'isolated.json');
+    writeFileSync(
+      isolatedConfigPath,
+      JSON.stringify({ extends: configPath, 'first-line-heading': false }),
+    );
+    const markdownlintCli2 = resolveBin(
+      'markdownlint-cli2',
+      'markdownlint-cli2',
+    );
+    const result = runBin(
+      markdownlintCli2,
+      ['--config', isolatedConfigPath, fixture],
+      { cwd: dir },
+    );
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+  });
+});
+
 test('the generated .commitlintrc.json accepts a conventional commit message', () => {
   const commitlint = resolveBin('@commitlint/cli', 'commitlint');
   const configPath = join(

@@ -18,3 +18,14 @@ no-inline-html:
   allowed_elements:
     - details
     - summary
+# Frontmatter is a document header, not visible body. A frontmatter `title:`
+# must not stand in for a heading, so only the body's own headings are judged:
+# heading-increment (MD001) and single-title (MD025) do not count it as a
+# top-level heading, and first-line-heading (MD041) does not accept it in
+# place of a body H1.
+heading-increment:
+  front_matter_title: ''
+first-line-heading:
+  front_matter_title: ''
+single-title:
+  front_matter_title: ''

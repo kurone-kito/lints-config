@@ -3,6 +3,7 @@ dictionaries:
   - bash
   - companies
   - cpp
+  - cpp-compound-words
   - csharp
   - css
   - docker
@@ -14,12 +15,15 @@ dictionaries:
   - fsharp
   - fullstack
   - git
+  - google
   - html
   - lorem-ipsum
   - node
   - npm
   - powershell
   - php
+  - python
+  - rust
   - sql
   - softwareTerms
   - terraform
@@ -31,6 +35,7 @@ globRoot: ${cwd}
 id: kurone-kito
 ignorePaths:
   - .*ignore
+  - .cspell.config.yml
   - .git
   - .github/CODE_OF_CONDUCT.*
   - .vscode/extensions.json
@@ -43,30 +48,26 @@ ignoreRegExpList:
   # Ignore the scope name of the packages.
   - '@[a-zA-Z0-9_-]+/'
 language: en
+substitutions:
+  - - '%2F'
+    - /
+  - - '%2f'
+    - /
 useGitignore: true
 useIntlWordSegmentation: true
 version: '0.2'
 words:
-  - dedup
   - deprioritize
   - desync
   - desynced
-  - dprint
   - esync
   - hoge
-  - isort
+  - idd
   - kito
   - kuron
   - kuroné
   - lintstagedrc
-  - noconflict
-  - npmjs
-  - onnx
-  - oxlint
   - piyo
-  - pylint
-  - pyproject
-  - pytest
   - qwen
   - solidjs
   - toctou
@@ -76,4 +77,5 @@ words:
   - unreplied
   - unscored
   - unwaived
+  - vrchat
   - waivable

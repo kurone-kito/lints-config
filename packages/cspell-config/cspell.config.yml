@@ -31,6 +31,7 @@ globRoot: ${cwd}
 id: kurone-kito
 ignorePaths:
   - .*ignore
+  - .cspell.config.yml
   - .git
   - .github/CODE_OF_CONDUCT.*
   - .vscode/extensions.json

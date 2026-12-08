@@ -44,6 +44,11 @@ ignoreRegExpList:
   # Ignore the scope name of the packages.
   - '@[a-zA-Z0-9_-]+/'
 language: en
+substitutions:
+  - - '%2F'
+    - /
+  - - '%2f'
+    - /
 useGitignore: true
 useIntlWordSegmentation: true
 version: '0.2'
